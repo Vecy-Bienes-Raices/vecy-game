@@ -1,0 +1,166 @@
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-xl);
+    perspective: 1000px;
+}
+
+.machine {
+    width: 100%;
+    max-width: 700px;
+    background: linear-gradient(180deg, #2c3e50 0%, #000000 100%);
+    border: 8px solid var(--color-gold-500);
+    border-radius: 40px;
+    box-shadow:
+        0 0 50px rgba(212, 175, 55, 0.4),
+        inset 0 0 30px rgba(0, 0, 0, 0.8);
+    padding: var(--spacing-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative lights around the border */
+.machine::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px dashed rgba(255, 215, 0, 0.3);
+    border-radius: 30px;
+    pointer-events: none;
+}
+
+.reels {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    background: #1a1a1a;
+    padding: var(--spacing-lg);
+    border-radius: 20px;
+    margin-bottom: var(--spacing-xl);
+    border: 4px solid var(--color-gold-700);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9);
+    position: relative;
+}
+
+/* Shine effect on glass */
+.reels::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+    border-radius: 16px 16px 0 0;
+}
+
+.reel {
+    width: 120px;
+    height: 140px;
+    background: linear-gradient(180deg, #e0e0e0 0%, #ffffff 40%, #ffffff 60%, #e0e0e0 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    border: 1px solid #999;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    position: relative;
+    z-index: 2;
+}
+
+.status {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-gold-300);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.6);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid var(--color-gold-700);
+    margin-bottom: var(--spacing-md);
+}
+
+.spinButton {
+    width: 100%;
+    max-width: 300px;
+    height: 80px;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-radius: 40px;
+    background: linear-gradient(180deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+    border: none;
+    box-shadow:
+        0 10px 0 #962d22,
+        0 20px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.1s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.spinButton:active:not(:disabled) {
+    transform: translateY(10px);
+    box-shadow:
+        0 0 0 #962d22,
+        0 10px 10px rgba(0, 0, 0, 0.4);
+}
+
+.spinButton:disabled {
+    background: #7f8c8d;
+    box-shadow: 0 10px 0 #586364;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Shine animation for button */
+.spinButton::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+
+    100% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
+
+.message {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-gold-100);
+    text-shadow:
+        0 0 10px var(--color-gold-500),
+        0 2px 0 #000;
+    height: 2rem;
+    /* Prevent layout jump */
+}
