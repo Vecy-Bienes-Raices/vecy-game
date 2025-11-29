@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { User, Shirt, Glasses, Sparkles, X, Check } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Shirt, Glasses, Sparkles, X, Check } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
 import { soundManager } from '../../utils/SoundManager';
 import styles from './AvatarEditor.module.css';
 

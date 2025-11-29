@@ -58,27 +58,38 @@ class SoundManager {
         osc.stop(ctx.currentTime + 0.3);
     }
 
-    // Play a "Spin" sound (Rolling click)
+    // Play a "Mechanical Reel" sound (Chuck Chuck)
     playSpin() {
         if (this.isMuted) return;
         this.init();
         const ctx = this.context;
         if (!ctx) return;
 
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+        // Create a buffer with noise
+        const bufferSize = ctx.sampleRate * 0.1; // 100ms clip
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+        }
 
-        osc.connect(gain);
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        // Filter to make it sound like a heavy mechanical clack
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 800;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.5, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+
+        noise.connect(filter);
+        filter.connect(gain);
         gain.connect(ctx.destination);
 
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(200, ctx.currentTime);
-
-        gain.gain.setValueAtTime(0.05, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.05);
-
-        osc.start();
-        osc.stop(ctx.currentTime + 0.05);
+        noise.start();
     }
 
     // Play a "Win" sound (Fanfare-ish arpeggio)

@@ -1,0 +1,240 @@
+/* Full Screen Overlay - High Z-Index to break out */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    /* Ensure it's on top of everything */
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Main Container - Luxury Card Style */
+.container {
+    background: linear-gradient(145deg, #0a0a0a 0%, #1a1a1a 100%);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    /* Gold border */
+    border-radius: 24px;
+    padding: 4rem;
+    text-align: center;
+    box-shadow:
+        0 0 100px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(255, 215, 0, 0.1);
+    max-width: 900px;
+    width: 90%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Gold Accent Line */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+    box-shadow: 0 0 15px #ffd700;
+}
+
+.title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 4rem;
+    color: #fff;
+    margin: 0 0 1rem 0;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    background: linear-gradient(to bottom, #ffd700, #b8860b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #888;
+    margin-bottom: 4rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+/* Briefcase Grid */
+.grid {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    padding: 2rem;
+}
+
+.card {
+    background: linear-gradient(145deg, #151515 0%, #202020 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 2rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card:hover {
+    border-color: #ffd700;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);
+    transform: translateY(-10px);
+}
+
+.card.selected {
+    border-color: #ffd700;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+    background: rgba(255, 215, 0, 0.05);
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+    transition: transform 0.3s ease;
+}
+
+.card:hover .image {
+    transform: scale(1.1);
+}
+
+.reward {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: #ffd700;
+    color: #000;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 2.5rem;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+    white-space: nowrap;
+    z-index: 20;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Wheel Styles - Premium Casino Look */
+.wheelContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+}
+
+.wheelWrapper {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin: 0 auto;
+    padding: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #111 0%, #333 100%);
+    box-shadow:
+        0 0 0 10px #1a1a1a,
+        0 0 0 12px #ffd700,
+        0 0 50px rgba(255, 215, 0, 0.2);
+}
+
+.pointer {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 40px solid #fff;
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.5));
+    z-index: 10;
+}
+
+.wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid #fff;
+
+    /* Elegant Gradient Segments */
+    background: conic-gradient(#c0392b 0deg 45deg,
+            #2c3e50 45deg 90deg,
+            #f1c40f 90deg 135deg,
+            #8e44ad 135deg 180deg,
+            #27ae60 180deg 225deg,
+            #d35400 225deg 270deg,
+            #16a085 270deg 315deg,
+            #7f8c8d 315deg 360deg);
+    transition: transform 4s cubic-bezier(0.1, 0, 0.2, 1);
+}
+
+.spinButton {
+    background: linear-gradient(180deg, #ffd700 0%, #b8860b 100%);
+    color: #000;
+    border: none;
+    padding: 1.5rem 4rem;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(255, 215, 0, 0.4);
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.spinButton:hover:not(:disabled) {
+    transform: translateY(-5px);
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(255, 215, 0, 0.6);
+}
+
+.spinButton:disabled {
+    background: #333;
+    color: #666;
+    cursor: default;
+    box-shadow: none;
+    transform: none;
+}

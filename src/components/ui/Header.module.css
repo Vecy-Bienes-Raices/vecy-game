@@ -2,45 +2,69 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--spacing-md) var(--spacing-xl);
-    background: rgba(10, 25, 47, 0.95);
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     position: sticky;
     top: 0;
     z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logoImage {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.titleContainer {
+    display: flex;
+    flex-direction: column;
 }
 
 .logo h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #FF6B00;
+    /* Vecy Orange */
     margin: 0;
-    font-size: 1.5rem;
-    color: var(--color-gold-500);
-    letter-spacing: 2px;
+    line-height: 1;
+    letter-spacing: -1px;
 }
 
 .subtitle {
-    font-size: 0.75rem;
-    color: var(--color-text-secondary);
-    letter-spacing: 1px;
+    font-size: 0.7rem;
+    color: #666;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .stats {
     display: flex;
-    gap: var(--spacing-lg);
+    gap: 1.5rem;
 }
 
 .statItem {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
-    background: rgba(255, 255, 255, 0.05);
+    gap: 0.5rem;
+    background: #f8f9fa;
     padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-weight: bold;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    font-weight: 600;
+    color: #2c3e50;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
 }
 
 .icon {
-    width: 20px;
-    height: 20px;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
 }

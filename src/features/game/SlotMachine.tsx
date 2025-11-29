@@ -1,140 +1,209 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Coins, Briefcase, Hammer, PiggyBank, Shield, Zap } from 'lucide-react';
 import { useGameStore } from '../../store/gameStore';
 import { soundManager } from '../../utils/SoundManager';
-import { Card } from '../../components/ui/Card';
 import styles from './SlotMachine.module.css';
 
-// Game Symbols
+// Import YOUR custom 3D assets
+import coinImg from '../../assets/symbols/coin_new.png';
+import briefcaseImg from '../../assets/symbols/briefcase_new.png';
+import vecyLogoImg from '../../assets/symbols/vecy_logo_new.png';
+import houseImg from '../../assets/symbols/casa.campo.png';
+import localImg from '../../assets/symbols/local.png';
+import sofaImg from '../../assets/symbols/sofa.png';
+import keyImg from '../../assets/symbols/key.png';
+import laptopImg from '../../assets/symbols/laptop.png';
+import moneyBagImg from '../../assets/symbols/money_bag.png';
+
+// Define symbols with YOUR custom assets and probabilities
 const SYMBOLS = [
-    { id: 'coin', icon: Coins, color: '#FFD700', reward: 1000 },
-    { id: 'bag', icon: Briefcase, color: '#2ecc71', reward: 5000 },
-    { id: 'hammer', icon: Hammer, color: '#e74c3c', action: 'attack' },
-    { id: 'pig', icon: PiggyBank, color: '#e67e22', action: 'raid' },
-    { id: 'shield', icon: Shield, color: '#3498db', action: 'shield' },
-    { id: 'energy', icon: Zap, color: '#f1c40f', action: 'energy' },
+    { id: 'vecy', label: 'JACKPOT', image: vecyLogoImg, value: 5000, weight: 5 },
+    { id: 'money_bag', label: 'Gran Premio', image: moneyBagImg, value: 1000, weight: 8 },
+    { id: 'coin', label: 'Comisión', image: coinImg, value: 100, weight: 30 },
+    { id: 'house', label: 'Casa Campo', image: houseImg, value: 0, weight: 12 },
+    { id: 'local', label: 'Local', image: localImg, value: 0, weight: 12 },
+    { id: 'sofa', label: 'Muebles', image: sofaImg, value: 0, weight: 13 },
+    { id: 'key', label: 'Llaves', image: keyImg, value: 0, weight: 10 },
+    { id: 'briefcase', label: 'Negocio', image: briefcaseImg, value: 500, weight: 10 },
+    { id: 'energy', label: 'Trabajo', image: laptopImg, value: 10, weight: 10 },
 ];
 
+const REEL_COUNT = 3;
+const SPIN_DURATION = 2000; // ms
+
 export const SlotMachine: React.FC = () => {
-    const [reels, setReels] = useState([SYMBOLS[0], SYMBOLS[0], SYMBOLS[0]]);
+    const [reels, setReels] = useState<string[]>(['vecy', 'vecy', 'vecy']);
     const [isSpinning, setIsSpinning] = useState(false);
-    const [message, setMessage] = useState('');
+    const [winData, setWinData] = useState<{ type: string; amount: number } | null>(null);
 
-    const { energy, useEnergy, addCoins, addShield, addEnergy } = useGameStore();
+    const { addCoins, removeEnergy, addShield, addEnergy, energy, setBonusMode, bonusMode } = useGameStore();
 
-    const spin = async () => {
-        if (isSpinning || energy < 1) return;
+    // Confetti state
+    const [showConfetti, setShowConfetti] = useState(false);
 
-        if (!useEnergy(1)) {
-            setMessage("¡Sin energía! Compra un café.");
-            return;
-        }
+    const spin = () => {
+        if (energy <= 0 || isSpinning || bonusMode) return;
 
-        soundManager.playSpin();
         setIsSpinning(true);
-        setMessage('');
+        setWinData(null);
+        setShowConfetti(false);
+        removeEnergy(1);
 
-        // Simulate spin duration
-        const spinDuration = 2000;
-        const interval = setInterval(() => {
-            setReels([
-                SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
-                SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
-                SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
-            ]);
-        }, 100);
+        // CASINO SOUND: "chuk chuk chuk" mechanical reel sound
+        const soundInterval = setInterval(() => {
+            soundManager.playSpin();
+        }, 150);
+
+        // Determine outcome based on weights
+        const newReels = Array(REEL_COUNT).fill(null).map(() => {
+            const rand = Math.random() * 100;
+            let sum = 0;
+            for (const sym of SYMBOLS) {
+                sum += sym.weight;
+                if (rand <= sum) return sym.id;
+            }
+            return SYMBOLS[1].id;
+        });
 
         setTimeout(() => {
-            clearInterval(interval);
-            finalizeSpin();
-        }, spinDuration);
+            clearInterval(soundInterval);
+            soundManager.playSpin();
+            setReels(newReels);
+            setIsSpinning(false);
+            checkWin(newReels);
+        }, SPIN_DURATION);
     };
 
-    const finalizeSpin = () => {
-        // Determine final outcome
-        const finalReels = [
-            SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
-            SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
-            SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
-        ];
+    const checkWin = (result: string[]) => {
+        const allMatch = result.every(val => val === result[0]);
 
-        setReels(finalReels);
-        setIsSpinning(false);
-        checkWin(finalReels);
-    };
+        if (allMatch) {
+            const symbol = SYMBOLS.find(s => s.id === result[0]);
+            if (!symbol) return;
 
-    const checkWin = (result: typeof SYMBOLS) => {
-        const first = result[0];
-        const isWin = result.every(s => s.id === first.id);
-
-        if (isWin) {
             soundManager.playWin();
-            if (first.reward) {
-                addCoins(first.reward);
-                setMessage(`¡GANASTE $${first.reward}!`);
-            } else if (first.action === 'shield') {
+
+            if (['vecy', 'money_bag', 'briefcase'].includes(symbol.id)) {
+                setShowConfetti(true);
+            }
+
+            if (symbol.id === 'vecy') {
+                // Trigger Vecy Wheel Bonus
+                setBonusMode('vecy');
+            } else if (symbol.id === 'money_bag') {
+                const reward = symbol.value * 2;
+                addCoins(reward);
+                setWinData({ type: 'BOLSA DE DINERO!', amount: reward });
+            } else if (symbol.id === 'coin') {
+                const reward = symbol.value * 10;
+                addCoins(reward);
+                setWinData({ type: 'BIG WIN', amount: reward });
+            } else if (symbol.id === 'briefcase') {
+                setBonusMode('briefcase');
+            } else if (symbol.id === 'key') {
                 addShield();
-                setMessage("¡ESCUDO OBTENIDO!");
-            } else if (first.action === 'energy') {
+                setWinData({ type: 'LLAVES (ESCUDO)', amount: 0 });
+            } else if (symbol.id === 'energy') {
                 addEnergy(10);
-                setMessage("¡ENERGÍA RECARGADA!");
+                setWinData({ type: 'RECARGA', amount: 0 });
             } else {
-                setMessage(`¡EVENTO: ${first.id.toUpperCase()}!`);
+                setWinData({ type: symbol.label.toUpperCase(), amount: 0 });
             }
         } else {
-            setMessage("Sigue intentando...");
+            const coinCount = result.filter(r => r === 'coin').length;
+            if (coinCount > 0) {
+                const reward = coinCount * 50;
+                addCoins(reward);
+                soundManager.playCoin();
+            }
         }
     };
 
     return (
         <div className={styles.container}>
-            <Card className={styles.machine}>
-                <div className={styles.reels}>
-                    {reels.map((symbol, index) => (
-                        <div key={index} className={styles.reel}>
+            <motion.div
+                className={styles.machine}
+                animate={isSpinning ? { x: [-2, 2, -2, 2, 0] } : {}}
+                transition={{ duration: 0.2, repeat: isSpinning ? Infinity : 0 }}
+            >
+                {/* Confetti Explosion */}
+                {showConfetti && (
+                    <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 50, overflow: 'hidden' }}>
+                        {[...Array(20)].map((_, i) => (
                             <motion.div
-                                animate={isSpinning ? {
-                                    y: [0, -100, 0],
-                                    filter: "blur(4px)"
-                                } : {
-                                    y: 0,
-                                    filter: "blur(0px)"
+                                key={i}
+                                initial={{ y: 0, x: "50%", opacity: 1, scale: 0 }}
+                                animate={{
+                                    y: [-50, -200, 400],
+                                    x: ["50%", `${Math.random() * 100}%`],
+                                    rotate: [0, 360],
+                                    opacity: [1, 1, 0],
+                                    scale: [0, 1.5, 1]
                                 }}
-                                transition={{ duration: 0.1, repeat: isSpinning ? Infinity : 0 }}
-                            >
-                                <symbol.icon size={64} color={symbol.color} strokeWidth={2.5} />
-                            </motion.div>
-                        </div>
-                    ))}
+                                transition={{ duration: 2, ease: "easeOut", delay: i * 0.05 }}
+                                style={{
+                                    position: 'absolute',
+                                    width: '10px',
+                                    height: '10px',
+                                    background: ['#f1c40f', '#e74c3c', '#39ff14', '#b026ff'][Math.floor(Math.random() * 4)],
+                                    borderRadius: '50%',
+                                    left: 0
+                                }}
+                            />
+                        ))}
+                    </div>
+                )}
+
+                <div className={styles.reelsContainer}>
+                    {reels.map((symbolId, i) => {
+                        const symbol = SYMBOLS.find(s => s.id === symbolId);
+                        return (
+                            <div key={i} className={styles.reel}>
+                                <motion.div
+                                    animate={isSpinning ? { y: [0, -1000, 0] } : { y: 0 }}
+                                    transition={isSpinning ? { duration: 0.2, repeat: Infinity, ease: "linear" } : { type: "spring", stiffness: 200, damping: 20 }}
+                                    className={styles.symbolWrapper}
+                                >
+                                    <div className={styles.symbolCard}>
+                                        <img src={symbol?.image} alt={symbol?.label} className={styles.symbolImage} />
+                                    </div>
+                                </motion.div>
+                            </div>
+                        );
+                    })}
                 </div>
 
                 <div className={styles.controls}>
-                    <div className={styles.status}>
-                        <span>⚡ {energy}/50</span>
-                    </div>
                     <button
-                        onClick={spin}
-                        disabled={isSpinning || energy < 1}
                         className={styles.spinButton}
+                        onClick={spin}
+                        disabled={isSpinning || energy <= 0 || bonusMode !== null}
                     >
                         {isSpinning ? '...' : 'GIRAR'}
+                        <span className={styles.cost}>-1 ⚡</span>
                     </button>
                 </div>
 
+                {/* DEBUG CONTROLS - REMOVE IN PRODUCTION */}
+                <div style={{ position: 'absolute', top: 10, left: 10, zIndex: 100, display: 'flex', gap: '5px' }}>
+                    <button onClick={() => setBonusMode('briefcase')} style={{ fontSize: '10px', padding: '2px', background: 'red', color: 'white' }}>Test Briefcase</button>
+                    <button onClick={() => setBonusMode('vecy')} style={{ fontSize: '10px', padding: '2px', background: 'blue', color: 'white' }}>Test Wheel</button>
+                </div>
+
                 <AnimatePresence>
-                    {message && (
+                    {winData && (
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0 }}
-                            className={styles.message}
+                            initial={{ scale: 0, rotate: -180 }}
+                            animate={{ scale: 1, rotate: 0 }}
+                            exit={{ scale: 0 }}
+                            className={styles.winModal}
                         >
-                            {message}
+                            <h2>{winData.type}</h2>
+                            {winData.amount > 0 && <p>+${winData.amount}</p>}
                         </motion.div>
                     )}
                 </AnimatePresence>
-            </Card>
+            </motion.div>
         </div>
     );
 };
