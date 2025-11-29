@@ -1,130 +1,56 @@
 /* ========================================
-   App Layout: Single-Screen Coin Master Style
+   COIN MASTER STYLE - CIELO AZUL BRILLANTE
    ======================================== */
 
 .app {
-    /* Full viewport, no scroll */
+    /* CIELO AZUL BRILLANTE COIN MASTER */
+    background: linear-gradient(180deg, #87CEEB 0%, #4FC3F7 50%, #00A8E8 100%);
+    min-height: 100vh;
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
 
-    /* Sky gradient background */
-    background: var(--gradient-sky);
-
-    /* Flex container for Header + Game + BottomNav */
+    /* Flex container */
     display: flex;
     flex-direction: column;
 
     overflow: hidden;
-    /* Critical: No scroll */
 }
 
-/* === GAME SCREEN (Main Content Area) === */
-.gameScreen {
-    flex: 1;
-    /* Fill space between Header and BottomNav */
-
-    position: relative;
-    overflow: hidden;
-    /* Scene handles its own layout */
-
-    /* Animated background clouds */
+/* Nubes animadas flotantes */
+.app::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     background-image:
-        radial-gradient(circle at 20% 30%, var(--cloud-white) 0%, transparent 10%),
-        radial-gradient(circle at 70% 20%, var(--cloud-white) 0%, transparent 8%),
-        radial-gradient(circle at 40% 50%, rgba(255, 255, 255, 0.7) 0%, transparent 12%);
-    background-size: 200% 200%;
-    animation: cloudFloat 60s ease-in-out infinite;
+        radial-gradient(ellipse 200px 80px at 20% 30%, rgba(255, 255, 255, 0.3), transparent),
+        radial-gradient(ellipse 250px 100px at 70% 50%, rgba(255, 255, 255, 0.25), transparent),
+        radial-gradient(ellipse 180px 70px at 50% 70%, rgba(255, 255, 255, 0.2), transparent);
+    animation: float-clouds 30s ease-in-out infinite;
+    pointer-events: none;
 }
 
-@keyframes cloudFloat {
+@keyframes float-clouds {
 
     0%,
     100% {
-        background-position: 0% 0%;
+        transform: translateX(0);
     }
 
     50% {
-        background-position: 100% 100%;
+        transform: translateX(20px);
     }
 }
 
-/* === BOTTOM NAVIGATION (Coin Master Tabs) === */
-.bottomNav {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-
-    background: linear-gradient(180deg,
-            rgba(255, 255, 255, 0.95) 0%,
-            rgba(255, 255, 255, 1) 100%);
-
-    padding: var(--space-sm) var(--space-md);
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
-
-    border-top: 3px solid var(--gold);
-
-    /* Fixed height */
-    height: 80px;
-}
-
-.navBtn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-
-    background: none;
-    border: none;
-    cursor: pointer;
-
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 0.875rem;
-    color: var(--text-dark);
-    opacity: 0.6;
-
-    padding: var(--space-xs);
-    border-radius: var(--radius-md);
-
-    transition: all var(--duration-normal) var(--ease-smooth);
-}
-
-.navBtn:hover {
-    opacity: 1;
-    background: rgba(255, 215, 0, 0.1);
-}
-
-.navBtn.active {
-    opacity: 1;
-    color: var(--gold-dark);
-    background: rgba(255, 215, 0, 0.2);
-    transform: translateY(-2px);
-}
-
-.navBtn svg {
-    transition: transform var(--duration-fast);
-}
-
-.navBtn.active svg {
-    transform: scale(1.2);
-}
-
-/* === RESPONSIVE (Mobile-First) === */
-@media (max-width: 768px) {
-    .bottomNav {
-        height: 70px;
-        padding: var(--space-xs);
-    }
-
-    .navBtn {
-        font-size: 0.75rem;
-    }
-
-    .navBtn svg {
-        width: 20px;
-        height: 20px;
-    }
+/* === GAME SCREEN === */
+.gameScreen {
+    flex: 1;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
 }

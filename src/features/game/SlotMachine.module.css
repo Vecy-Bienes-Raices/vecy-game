@@ -1,174 +1,160 @@
 /* ========================================
-   SLOT MACHINE - Coin Master Full Screen Style
+   COIN MASTER SLOT MACHINE - PREMIUM GOLD
    ======================================== */
 
+/* === CONTENEDOR PRINCIPAL === */
 .container {
-  /* Fill entire game screen */
-  width: 100%;
-  height: 100%;
-
-  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-
-  /* NO background here - parent (App) has sky gradient */
-  padding: var(--space-lg);
+  justify-content: center;
+  padding: var(--space-xl);
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100%;
 }
 
-/* === THE MACHINE (Centerpiece) === */
+/* === MÁQUINA SLOT - MARCO DORADO GIGANTE === */
 .machine {
-  position: relative;
-
-  /* Large, cartoon-style machine */
+  /* Fondo blanco premium */
   background: linear-gradient(145deg, #FFFFFF 0%, #F5F5F5 100%);
 
-  border: 6px solid var(--gold);
+  /* Marco dorado GRUESO y brillante */
+  border: 12px solid var(--gold-primary);
   border-radius: var(--radius-xl);
-  padding: var(--space-xl);
 
+  /* Sombra dramática 3D */
+  box-shadow:
+    0 0 60px rgba(255, 215, 0, 0.4),
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    inset 0 2px 0 rgba(255, 255, 255, 0.8);
+
+  /* Tamaño generoso */
+  padding: var(--space-3xl);
   width: 100%;
-  max-width: 700px;
+  max-width: 900px;
 
-  /* Dramatic Coin Master shadow */
-  box-shadow: var(--shadow-dramatic);
-  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
-
-  /* Gold glow */
-  box-shadow:
-    0 0 40px rgba(255, 215, 0, 0.3),
-    0 20px 60px rgba(0, 0, 0, 0.4);
-}
-
-/* Machine decorative top */
-.machine::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80%;
-  height: 20px;
-  background: var(--gradient-gold);
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
-}
-
-/* === REELS CONTAINER === */
-.reelsContainer {
-  display: flex;
-  gap: var(--space-md);
-
-  /* Dark "screen" area */
-  background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
-
-  padding: var(--space-lg);
-  border-radius: var(--radius-lg);
-  border: 4px solid rgba(255, 215, 0, 0.3);
-
-  /* Inner glow */
-  box-shadow:
-    inset 0 0 30px rgba(0, 0, 0, 0.6),
-    0 4px 8px rgba(0, 0, 0, 0.3);
-
-  height: 220px;
+  /* Efecto de elevación */
   position: relative;
-  overflow: hidden;
 }
 
-/* Scanlines effect (optional, subtle) */
-.reelsContainer::after {
+/* Borde decorativo dorado interno */
+.machine::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: repeating-linear-gradient(0deg,
-      rgba(0, 0, 0, 0.1),
-      rgba(0, 0, 0, 0.1) 2px,
-      transparent 2px,
-      transparent 4px);
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 3px solid rgba(255, 215, 0, 0.3);
+  border-radius: var(--radius-lg);
   pointer-events: none;
 }
 
-.reel {
-  flex: 1;
+/* === CONTENEDOR DE RODILLOS - GRANDE Y VIBRANTE === */
+.reelsContainer {
   display: flex;
+  gap: var(--space-xl);
   justify-content: center;
   align-items: center;
+
+  /* Fondo ligeramente más oscuro */
+  background: linear-gradient(180deg, #E8E8E8 0%, #F0F0F0 100%);
+
+  /* Bordes sutiles */
+  border: 4px solid rgba(255, 215, 0, 0.2);
+  border-radius: var(--radius-lg);
+
+  padding: var(--space-3xl);
+
+  /* Sombra interna */
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  margin: var(--space-xl) 0;
 }
 
+/* === CADA RODILLO === */
+.reel {
+  width: 200px;
+  height: 200px;
+
+  /* Fondo blanco brillante */
+  background: #FFFFFF;
+
+  /* Borde dorado suave */
+  border: 4px solid var(--gold-primary);
+  border-radius: var(--radius-md);
+
+  /* Sombra para profundidad */
+  box-shadow:
+    0 6px 15px rgba(0, 0, 0, 0.2),
+    inset 0 -2px 0 rgba(255, 215, 0, 0.3);
+
+  overflow: hidden;
+  position: relative;
+}
+
+/* Wrapper de símbolo */
 .symbolWrapper {
   width: 100%;
   height: 100%;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
-/* === SYMBOL CARD (Bright, Popping) === */
+/* === TARJETA DE SÍMBOLO - TUS IMÁGENES PNG === */
 .symbolCard {
-  background: linear-gradient(145deg, #FFFFFF 0%, #F0F0F0 100%);
-
-  border-radius: var(--radius-lg);
-  width: 120px;
-  height: 120px;
-
+  width: 100%;
+  height: 100%;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 
-  border: 3px solid rgba(255, 215, 0, 0.5);
+  /* Padding generoso */
+  padding: var(--space-md);
 
-  /* Bright, popping shadow */
-  box-shadow:
-    0 8px 16px rgba(0, 0, 0, 0.3),
-    inset 0 2px 4px rgba(255, 255, 255, 0.9);
-
-  transition: all var(--duration-normal) var(--ease-smooth);
+  /* Fondo blanco puro */
+  background: #FFFFFF;
 }
 
-.symbolCard.active {
-  border-color: var(--gold);
-  box-shadow:
-    0 0 30px rgba(255, 215, 0, 0.6),
-    0 8px 16px rgba(0, 0, 0, 0.3);
-  transform: scale(1.05);
-}
-
+/* === IMAGEN DEL SÍMBOLO - GRANDE Y CLARA === */
 .symbolImage {
-  width: 90px;
-  height: 90px;
+  /* TAMAÑO GIGANTE */
+  width: 160px;
+  height: 160px;
+
+  /* Mantener aspecto */
   object-fit: contain;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+
+  /* Filtro para más vibrance */
+  filter:
+    brightness(1.1) contrast(1.1) saturate(1.2) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
 }
 
-/* === SPIN BUTTON (MASSIVE, Gold) === */
+/* === CONTROLES === */
 .controls {
-  margin-top: var(--space-xl);
+  margin-top: var(--space-2xl);
   display: flex;
   justify-content: center;
-  /* Preserving original justify-content */
 }
 
 /* === BOTÓN GIRAR - COIN MASTER PREMIUM === */
 .spinButton {
   /* GIGANTE - Imposible de ignorar */
-  min-width: 280px;
-  height: 80px;
-  font-size: 2.5rem;
+  min-width: 300px;
+  height: 90px;
+  font-size: 3rem;
   font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
 
   /* Dorado Premium con gradiente */
   background: var(--gradient-gold);
   color: var(--text-dark);
 
   /* Borde dorado oscuro para contraste */
-  border: 5px solid #B8860B;
+  border: 6px solid #B8860B;
   border-radius: var(--radius-full);
 
   /* Sombra 3D DRAMÁTICA tipo Coin Master */
@@ -254,55 +240,47 @@
 .cost {
   display: inline-block;
   margin-left: var(--space-sm);
-  font-size: 1.8rem;
+  font-size: 2rem;
   font-weight: 800;
   color: #FF6B6B;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-/* === WIN MODAL (Coin Master Explosion) === */
+/* === WIN MODAL === */
 .winModal {
-  position: absolute;
+  position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 
-  background: linear-gradient(135deg, #FFFFFF 0%, #F0E68C 100%);
+  background: var(--gradient-gold);
+  color: var(--text-dark);
 
-  padding: var(--space-xl) var(--space-2xl);
+  padding: var(--space-2xl) var(--space-3xl);
   border-radius: var(--radius-xl);
-  border: 5px solid var(--gold);
+  border: 5px solid #B8860B;
 
-  box-shadow: var(--shadow-dramatic);
+  box-shadow:
+    0 0 60px rgba(255, 215, 0, 0.6),
+    0 20px 40px rgba(0, 0, 0, 0.4);
 
-  z-index: 100;
-  pointer-events: none;
-
-  min-width: 400px;
+  z-index: 1000;
   text-align: center;
-
-  animation: bounce-in 0.5s var(--ease-bounce);
 }
 
 .winModal h2 {
-  font-family: var(--font-display);
   font-size: 3rem;
-  color: var(--gold-dark);
-  margin: 0;
-  text-shadow:
-    2px 2px 0 rgba(0, 0, 0, 0.2),
-    0 0 20px rgba(255, 215, 0, 0.5);
+  font-weight: 900;
+  margin: 0 0 var(--space-md) 0;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
 }
 
 .winModal p {
-  font-size: 4rem;
-  font-weight: 900;
-  color: var(--green);
-  margin: var(--space-sm) 0 0 0;
-  text-shadow:
-    2px 2px 0 rgba(0, 0, 0, 0.2),
-    0 0 20px rgba(76, 175, 80, 0.5);
-  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0;
+  color: #2ecc71;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
 }
