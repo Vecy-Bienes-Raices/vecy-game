@@ -150,39 +150,52 @@
   margin-top: var(--space-xl);
   display: flex;
   justify-content: center;
+  /* Preserving original justify-content */
 }
 
+/* === BOTÓN GIRAR - COIN MASTER PREMIUM === */
 .spinButton {
-  /* HUGE button */
-  font-family: var(--font-display);
+  /* GIGANTE - Imposible de ignorar */
+  min-width: 280px;
+  height: 80px;
+  font-size: 2.5rem;
   font-weight: 900;
-  font-size: 2rem;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
 
+  /* Dorado Premium con gradiente */
   background: var(--gradient-gold);
   color: var(--text-dark);
 
-  border: 5px solid rgba(255, 165, 0, 0.8);
+  /* Borde dorado oscuro para contraste */
+  border: 5px solid #B8860B;
   border-radius: var(--radius-full);
 
-  padding: var(--space-lg) var(--space-2xl);
-  min-width: 250px;
+  /* Sombra 3D DRAMÁTICA tipo Coin Master */
+  box-shadow: var(--shadow-3d-gold);
 
+  /* Cursor grande */
   cursor: pointer;
 
-  /* Dramatic shadow */
-  box-shadow:
-    0 8px 0 #CC8800,
-    0 12px 20px rgba(0, 0, 0, 0.4);
+  /* Transición suave para el efecto de presión */
+  transform: translateY(0);
+  transition: all var(--duration-fast) var(--ease-smooth);
 
-  transition: all var(--duration-fast) var(--ease-bounce);
+  /* Fuente display premium */
+  font-family: var(--font-display);
 
+  /* Posición relativa para el efecto de brillo */
   position: relative;
   overflow: hidden;
+
+  /* Padding interno */
+  padding: 0 var(--space-xl);
+
+  /* Separación visual */
+  margin: var(--space-lg) 0;
 }
 
-/* Shine effect */
+/* Efecto de brillo animado (shine) */
 .spinButton::before {
   content: '';
   position: absolute;
@@ -190,7 +203,10 @@
   left: -100%;
   width: 50%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.6),
+      transparent);
   transform: skewX(-20deg);
   animation: shine 3s infinite;
 }
@@ -198,42 +214,50 @@
 @keyframes shine {
 
   0%,
-  100% {
+  90% {
     left: -100%;
   }
 
-  50% {
+  100% {
     left: 200%;
   }
 }
 
-.spinButton:hover:not(:disabled) {
+/* Hover - Levantamiento sutil */
+.spinButton:not(:disabled):hover {
   transform: translateY(-4px);
   box-shadow:
-    0 12px 0 #CC8800,
-    0 16px 24px rgba(0, 0, 0, 0.5);
+    0 12px 0 #B8860B,
+    0 16px 28px rgba(0, 0, 0, 0.5);
 }
 
-.spinButton:active:not(:disabled) {
-  transform: translateY(4px);
+/* Active - Efecto de PRESIÓN 3D */
+.spinButton:not(:disabled):active {
+  transform: translateY(8px);
   box-shadow:
-    0 4px 0 #CC8800,
-    0 8px 12px rgba(0, 0, 0, 0.3);
+    0 0 0 #B8860B,
+    0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
+/* Estado deshabilitado */
 .spinButton:disabled {
-  background: #999;
-  border-color: #666;
-  box-shadow: none;
+  background: linear-gradient(135deg, #999 0%, #666 100%);
+  border-color: #555;
+  box-shadow:
+    0 4px 0 #333,
+    0 6px 10px rgba(0, 0, 0, 0.3);
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: 0.7;
 }
 
+/* Costo de energía dentro del botón */
 .cost {
-  font-size: 1.2rem;
+  display: inline-block;
   margin-left: var(--space-sm);
-  color: var(--red);
+  font-size: 1.8rem;
   font-weight: 800;
+  color: #FF6B6B;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 /* === WIN MODAL (Coin Master Explosion) === */
