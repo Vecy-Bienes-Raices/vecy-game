@@ -7,6 +7,9 @@
   color-scheme: dark;
   color: rgba(255, 255, 255, 0.9);
 
+  /* Import Premium Design System (Coin Master Quality) */
+  @import './styles/tokens-premium.css';
+
   /* Import Coin Master Design System */
   @import './styles/tokens.css';
 
